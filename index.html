@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a3a5c">
+<title>فهرست نقشه‌های توربین گاز - کاتالوگ 371</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card: #fff;
+    --text: #222;
+    --text-muted: #666;
+    --primary: #1a3a5c;
+    --primary-hover: #255a8a;
+    --border: #eee;
+    --hover: #f0f7ff;
+    --kks-bg: #e8f0fe;
+    --kks-text: #1a3a5c;
+    --note-bg: #fffbe6;
+    --note-border: #ffe58f;
+  }
+  body.dark {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --text: #e0e0e0;
+    --text-muted: #999;
+    --primary: #2d5a8a;
+    --primary-hover: #3a6fa0;
+    --border: #333;
+    --hover: #2a2a2a;
+    --kks-bg: #2a3a4a;
+    --kks-text: #8ab4e8;
+    --note-bg: #3a3a1a;
+    --note-border: #5a5a2a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 16px;
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  h1 { color: var(--primary); margin: 0; font-size: 20px; }
+  .subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 16px; }
+  .theme-toggle {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+  }
+  .theme-toggle:hover { background: var(--hover); }
+  .stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .stat {
+    background: var(--card);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+  }
+  .stat strong { color: var(--primary); }
+  .search {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: var(--card);
+    color: var(--text);
+  }
+  .search:focus { outline: none; border-color: var(--primary-hover); }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .filters button {
+    padding: 6px 12px;
+    border: 1px solid var(--primary);
+    background: var(--card);
+    color: var(--primary);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  .filters button:hover { background: var(--kks-bg); }
+  .filters button.active { background: var(--primary); color: #fff; }
+  .category {
+    background: var(--card);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+  }
+  .category h2 {
+    background: var(--primary);
+    color: #fff;
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .category h2:hover { background: var(--primary-hover); }
+  .category h2 .count { font-size: 12px; opacity: 0.85; }
+  .category ul { list-style: none; margin: 0; padding: 0; display: none; }
+  .category.open ul { display: block; }
+  .category li {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .category li:last-child { border-bottom: none; }
+  .category li:hover { background: var(--hover); }
+  .desc { font-weight: bold; flex: 1; min-width: 150px; }
+  .kks {
+    background: var(--kks-bg);
+    color: var(--kks-text);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  a.open {
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  a.open:hover { background: var(--primary-hover); }
+  .note {
+    background: var(--note-bg);
+    border: 1px solid var(--note-border);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .empty { text-align: center; color: var(--text-muted); padding: 30px; display: none; }
+  @media (max-width: 500px) {
+    h1 { font-size: 17px; }
+    .category h2 { font-size: 13px; padding: 10px 12px; }
+    .category li { padding: 8px 12px; font-size: 12px; }
+    .desc { min-width: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📐 نقشه‌های توربین گاز</h1>
+  <button class="theme-toggle" onclick="toggleTheme()" title="حالت شب/روز">🌙</button>
+</div>
+<div class="subtitle">کاتالوگ 371 — Ansaldo Energia — MAPNA CO — ۱۷۶ فایل</div>
+
+<div class="stats" id="stats"></div>
+
+<input class="search" type="text" id="search" placeholder="🔍 جستجو در نام، توضیح یا کد KKS..." oninput="filterItems()">
+
+<div class="filters" id="filters"></div>
+
+<div class="note">
+📌 با کلیک روی هر عنوان، پوشه گوگل درایو باز می‌شه. فایل مربوطه رو با نام KKS در پوشه پیدا و باز کن.
+</div>
+
+<div id="categories"></div>
+<div class="empty" id="empty">هیچ نتیجه‌ای پیدا نشد</div>
+
+<script>
+const DATA = [
+  { n: 1, title: "سیستم Blow Off", prefix: "MBA19", items: [
+    ["Blow Off System", "MBA19AA001G"],
+    ["Blow Off Rack (SIMA)", "MBA19AA002G"],
+    ["Blow Off Line", "MBA19BR001G"]
+  ]},
+  { n: 2, title: "پمپ آب", prefix: "MBA19", items: [
+    ["Water Pump Set", "MBA19AP001G"]
+  ]},
+  { n: 3, title: "درایر هوا", prefix: "MBA19", items: [
+    ["Air Dryer (Munters)", "MBA19AT001G"]
+  ]},
+  { n: 4, title: "Piping Skid", prefix: "MBA19", items: [
+    ["Right Side Piping Skid Structure (SIMA)", "MBA19BR002G"],
+    ["Front Piping Skid Structure (SIMA)", "MBA19BR003G"],
+    ["Left Side Piping Skid Structure (SIMA)", "MBA19BR004G"],
+    ["Left Piping Skid (SIMA)", "MBA19BR005G"],
+    ["Right Piping Skid (SIMA)", "MBA19BR006G"],
+    ["Front Piping Skid (SIMA)", "MBA19BR007G"],
+    ["Piping Skid Arrangement Plan (SIMA)", "MBA19BR010G"],
+    ["Compressor Extraction Piping", "MBA19BR030G"],
+    ["Gas Turbine Drains", "MBA19BR078G"]
+  ]},
+  { n: 5, title: "ابزار دقیق", prefix: "MBA19", items: [
+    ["VIGV Position Sensor", "MBA19CG001G"],
+    ["Pressure Measuring Line", "MBA19CP001G"],
+    ["Temperature Measuring Points at Turbine", "MBA19CT001G"]
+  ]},
+  { n: 6, title: "پوسته و دیفیوزر", prefix: "MBA19", items: [
+    ["Exhaust Gas Diffuser", "MBA19HA001G"],
+    ["Exhaust Casing", "MBA19HA002G"],
+    ["Hot Inner Casing Assembly", "MBA19HA003G"],
+    ["Arrangement of Turbine Inner Casing", "MBA19HA004G"],
+    ["Turbine Inner Casing", "MBA19HA005G"],
+    ["Diffuser (Outer)", "MBA19HA011G"],
+    ["Diffuser (Inner)", "MBA19HA012G"]
+  ]},
+  { n: 7, title: "رینگ‌های پره استاتور کمپرسور", prefix: "MBA19", items: [
+    ["1st Compressor Stator Blade Ring", "MBA19HA013G"],
+    ["2nd Compressor Stator Blade Ring", "MBA19HA014G"],
+    ["3rd Compressor Stator Blade Ring", "MBA19HA015G"],
+    ["4th Compressor Stator Blade Ring", "MBA19HA016G"],
+    ["5th Compressor Stator Blade Ring", "MBA19HA017G"],
+    ["6th Compressor Stator Blade Ring", "MBA19HA018G"],
+    ["7th Compressor Stator Blade Ring", "MBA19HA019G"],
+    ["8th Compressor Stator Blade Ring", "MBA19HA020G"],
+    ["9th Compressor Stator Blade Ring", "MBA19HA021G"],
+    ["10th Compressor Stator Blade Ring", "MBA19HA022G"],
+    ["11th Compressor Stator Blade Ring", "MBA19HA023G"],
+    ["12th Compressor Stator Blade Ring", "MBA19HA024G"],
+    ["13th Compressor Stator Blade Ring", "MBA19HA025G"],
+    ["14th Compressor Stator Blade Ring", "MBA19HA026G"],
+    ["15th Compressor Stator Blade Ring", "MBA19HA027G"],
+    ["16th Compressor Stator Blade Ring", "MBA19HA028G"],
+    ["0th Compressor Stator Blade Ring", "MBA19HA029G"]
+  ]},
+  { n: 8, title: "حامل‌های استاتور کمپرسور", prefix: "MBA19", items: [
+    ["1st Compressor Stator Carrier Assy", "MBA19HA030G"],
+    ["2nd Compressor Stator Carrier Assy", "MBA19HA031G"],
+    ["3rd Compressor Stator Carrier Assy", "MBA19HA032G"]
+  ]},
+  { n: 9, title: "سیل رینگ‌ها", prefix: "MBA19", items: [
+    ["Seal Ring Stage 2, Divided", "MBA19HA033G"],
+    ["Seal Ring Stage 3, Divided", "MBA19HA034G"],
+    ["Seal Ring Stage 4, Divided", "MBA19HA035G"]
+  ]},
+  { n: 10, title: "پره‌های استاتور کمپرسور", prefix: "MBA19", items: [
+    ["1st Stage Compressor Stator Blades", "MBA19HA036G"],
+    ["2nd Stage Compressor Stator Blades", "MBA19HA037G"],
+    ["3rd Stage Compressor Stator Blades", "MBA19HA038G"],
+    ["4th Stage Compressor Stator Blades", "MBA19HA039G"],
+    ["5th Stage Compressor Stator Blades", "MBA19HA040G"],
+    ["6th Stage Compressor Stator Blades", "MBA19HA041G"],
+    ["7th Stage Compressor Stator Blades", "MBA19HA042G"],
+    ["8th Stage Compressor Stator Blades", "MBA19HA043G"],
+    ["9th Stage Compressor Stator Blades", "MBA19HA044G"],
+    ["10th Stage Compressor Stator Blades", "MBA19HA045G"],
+    ["11th Stage Compressor Stator Blades", "MBA19HA046G"],
+    ["12th Stage Compressor Stator Blades", "MBA19HA047G"],
+    ["13th Stage Compressor Stator Blades", "MBA19HA048G"],
+    ["14th Stage Compressor Stator Blades", "MBA19HA049G"],
+    ["15th Stage Compressor Stator Blades", "MBA19HA050G"],
+    ["16th Stage Compressor Stator Blades", "MBA19HA051G"],
+    ["0th Stage Compressor Stator Blades", "MBA19HA052G"]
+  ]},
+  { n: 11, title: "Radiation Liner", prefix: "MBA19", items: [
+    ["Radiation Liner", "MBA19HA053G"]
+  ]},
+  { n: 12, title: "پره‌های استاتور توربین", prefix: "MBA19", items: [
+    ["1st Stage Turbine Stator Blades", "MBA19HA054G"],
+    ["2nd Stage Turbine Stator Blades", "MBA19HA055G"],
+    ["3rd Stage Turbine Stator Blades", "MBA19HA056G"],
+    ["4th Stage Turbine Stator Blades", "MBA19HA057G"]
+  ]},
+  { n: 13, title: "روتور و شفت‌ها", prefix: "MBA19", items: [
+    ["Rotor, Turbine/Compression Section", "MBA19HB001G"],
+    ["Blade Wheel 1, Turbine", "MBA19HB002G"],
+    ["Blade Wheel 2, Turbine", "MBA19HB003G"],
+    ["Blade Wheel 3, Turbine", "MBA19HB004G"],
+    ["Blade Wheel 4, Turbine", "MBA19HB005G"],
+    ["Central Hollow Shaft", "MBA19HB027G"],
+    ["Rear Hollow Shaft", "MBA19HB028G"],
+    ["Rotor Nut", "MBA19HB029G"],
+    ["Front Hollow Shaft", "MBA19HB030G"],
+    ["Rotor Tie Rod", "MBA19HB031G"]
+  ]},
+  { n: 14, title: "دیسک‌های کمپرسور", prefix: "MBA19", items: [
+    ["1st Compressor Disc", "MBA19HB007G"],
+    ["2nd Compressor Disc", "MBA19HB008G"],
+    ["3rd Compressor Disc", "MBA19HB009G"],
+    ["4th Compressor Disc", "MBA19HB010G"],
+    ["5th Compressor Disc", "MBA19HB011G"],
+    ["6th Compressor Disc", "MBA19HB012G"],
+    ["7th Compressor Disc", "MBA19HB013G"],
+    ["8th Compressor Disc", "MBA19HB014G"],
+    ["9th Compressor Disc", "MBA19HB015G"],
+    ["10th Compressor Disc", "MBA19HB016G"],
+    ["11th Compressor Disc", "MBA19HB017G"],
+    ["12th Compressor Disc", "MBA19HB018G"],
+    ["13th Compressor Disc", "MBA19HB019G"],
+    ["14th Compressor Disc", "MBA19HB020G"],
+    ["15th Compressor Disc", "MBA19HB021G"],
+    ["16th Compressor Disc", "MBA19HB022G"]
+  ]},
+  { n: 15, title: "سیل رینگ‌های توربین", prefix: "MBA19", items: [
+    ["1st Stage Turbine Seal Ring", "MBA19HB023G"],
+    ["2nd Stage Turbine Seal Ring", "MBA19HB024G"],
+    ["3rd Stage Turbine Seal Ring", "MBA19HB025G"],
+    ["4th Stage Turbine Seal Ring", "MBA19HB026G"]
+  ]},
+  { n: 16, title: "پره‌های متحرک کمپرسور", prefix: "MBA19", items: [
+    ["Compressor Rotor Blade, 1st Stage", "MBA19HB032G"],
+    ["Compressor Rotor Blade, 2nd Stage", "MBA19HB033G"],
+    ["Compressor Rotor Blade, 3rd Stage", "MBA19HB034G"],
+    ["Compressor Rotor Blade, 4th Stage", "MBA19HB035G"],
+    ["Compressor Rotor Blade, 5th Stage", "MBA19HB036G"],
+    ["Compressor Rotor Blade, 6th Stage", "MBA19HB037G"],
+    ["Compressor Rotor Blade, 7th Stage", "MBA19HB038G"],
+    ["Compressor Rotor Blade, 8th Stage", "MBA19HB039G"],
+    ["Compressor Rotor Blade, 9th Stage", "MBA19HB040G"],
+    ["Compressor Rotor Blade, 10th Stage", "MBA19HB041G"],
+    ["Compressor Rotor Blade, 11th Stage", "MBA19HB042G"],
+    ["Compressor Rotor Blade, 12th Stage", "MBA19HB043G"],
+    ["Compressor Rotor Blade, 13th Stage", "MBA19HB044G"],
+    ["Compressor Rotor Blade, 14th Stage", "MBA19HB045G"],
+    ["Compressor Rotor Blade, 15th Stage", "MBA19HB046G"],
+    ["Compressor Rotor Blade, 16th Stage", "MBA19HB047G"]
+  ]},
+  { n: 17, title: "پره‌های متحرک توربین", prefix: "MBA19", items: [
+    ["4th Stage Turbine Rotor Blades", "MBA19HB048G"],
+    ["1st Stage Turbine Rotor Blades", "MBA19HB049G"],
+    ["2nd Stage Turbine Rotor Blades", "MBA19HB050G"],
+    ["3rd Stage Turbine Rotor Blades", "MBA19HB051G"]
+  ]},
+  { n: 18, title: "مجموعه کوپلینگ کمپرسور-ژنراتور", prefix: "MBA19", items: [
+    ["Compressor Generator Assembly", "MBA19MK001G"]
+  ]},
+  { n: 19, title: "ابزار دقیق یاتاقان", prefix: "MBD19", items: [
+    ["Turbine Bearing Instrumentation", "MBD19CX001G"],
+    ["Front Bearing Instrumentation", "MBD19CX002G"]
+  ]},
+  { n: 20, title: "یاتاقان‌ها", prefix: "MBD19", items: [
+    ["Bearing Housing", "MBD19HD004G"],
+    ["Bearing Seal Ring", "MBD19HD005G"],
+    ["Journal Bearing", "MBD19HD006G"],
+    ["Adjusting Ring (Turbine Bearing)", "MBD19HD007G"],
+    ["Compressor Bearing Housing", "MBD19HD008G"],
+    ["Bearing Pedestal", "MBD19HD009G"],
+    ["Cover", "MBD19HD010G"],
+    ["Bearing Seal Ring", "MBD19HD011G"],
+    ["Oil Box, Compressor", "MBD19HD012G"],
+    ["Combined Journal and Thrust Bearing", "MBD19HD013G"],
+    ["Adjusting Ring (Compressor Bearing)", "MBD19HD014G"]
+  ]},
+  { n: 21, title: "سیستم سوخت مایع", prefix: "MBN19", items: [
+    ["Fuel Oil Supply System", "MBN19BR002G"],
+    ["Fuel Oil Line (SIMA)", "MBN19BR003G"],
+    ["Fuel Oil Burner", "MBN19KV021G"]
+  ]},
+  { n: 22, title: "سیستم سوخت گاز", prefix: "MBP19", items: [
+    ["Fuel Gas Emergency Stop Valve (PARCOL)", "MBP19AA001G"],
+    ["Fuel Gas Control Valve (PARCOL)", "MBP19AA005G"],
+    ["Actuator of Fuel Gas Control Valve (DUPLOMATIC)", "MBP19AA016G"],
+    ["Fuel Gas Diffusion Burner Stop Valve", "MBP19AA021G"],
+    ["Fuel Gas Premix Burner Stop Valve", "MBP19AA022G"],
+    ["Pilot Gas Burner Shut Off Valve", "MBP19AA023G"],
+    ["Fuel Gas Strainer (FILTREX)", "MBP19AT001G"],
+    ["Fuel Gas Piping at Combustion Chamber", "MBP19BR001G"],
+    ["Fuel Gas Line (SIMA)", "MBP19BR003G"],
+    ["Gas Distribution", "MBP19KV010G"],
+    ["Fuel Gas Burner", "MBP19KV025G"]
+  ]},
+  { n: 23, title: "گاز جرقه‌زن", prefix: "MBQ19", items: [
+    ["Ignition Gas Bottles Room", "MBQ19BB001G"],
+    ["Ignition Gas Bottles Weighing Device", "MBQ19BB002G"],
+    ["Ignition Gas Piping at Combustion Chamber", "MBQ19BR001G"],
+    ["Ignition Gas Piping", "MBQ19BR002G"]
+  ]},
+  { n: 24, title: "لوله‌کشی آب", prefix: "MBU19", items: [
+    ["Water Piping", "MBU19BR001G"]
+  ]},
+  { n: 25, title: "سیستم روغن روانکار", prefix: "MBV19", items: [
+    ["Temperature Control Valve, Lube Oil", "MBV19AA001G"],
+    ["Lifting Oil Control Block", "MBV19AA002G"],
+    ["Oil Vapour Extractor", "MBV19AN001G"],
+    ["Lifting Oil Pump", "MBV19AP001G"],
+    ["Main Lube Oil Pump", "MBV19AP002G"],
+    ["Auxiliary Lube Oil Pump", "MBV19AP003G"],
+    ["Emergency Lube Oil Pump", "MBV19AP004G"],
+    ["Generator Rotor Lifting Oil Pump (DENISON)", "MBV19AP006G"],
+    ["Lube Oil Filter", "MBV19AT001G"],
+    ["Shaft Lifting Oil Filter", "MBV19AT002G"],
+    ["Turbine Bearing Lifting Oil System", "MBV19BR001G"],
+    ["Compressor Bearing Lifting Oil System", "MBV19BR002G"],
+    ["Lube Oil Piping (Generator)", "MBV19BR003G"],
+    ["Lube Oil Piping (Cooler)", "MBV19BR004G"],
+    ["Lube Oil Piping (Lube Oil Tank)", "MBV19BR015G"]
+  ]},
+  { n: 26, title: "فیلتر روغن کنترل", prefix: "MBX19", items: [
+    ["Control Oil Strainer", "MBX19AT001G"]
+  ]},
+  { n: 27, title: "کانال‌های کابل", prefix: "MBY19", items: [
+    ["Cable Conduits, Dual Fuel Operation", "MBY19GE001G"],
+    ["Cable Conduits, Lube Oil Tank", "MBY19GE003G"]
+  ]},
+  { n: 28, title: "ابزار دقیق و کنترل", prefix: "MBY19", items: [
+    ["Instruments and Controls", "MBY19GW001G"]
+  ]}
+];
+
+const DRIVE_URL = "https://drive.google.com/drive/folders/1nNQo_ws2uP9I1tyY72y8Y2-3P7LsRtr0";
+
+// --- Build UI ---
+const categoriesEl = document.getElementById('categories');
+const filtersEl = document.getElementById('filters');
+const statsEl = document.getElementById('stats');
+
+let totalFiles = DATA.reduce((s, c) => s + c.items.length, 0);
+statsEl.innerHTML = `
+  <div class="stat">📁 <strong>${DATA.length}</strong> دسته</div>
+  <div class="stat">📄 <strong>${totalFiles}</strong> فایل</div>
+  <div class="stat">📚 کاتالوگ <strong>371</strong></div>
+`;
+
+const prefixes = [...new Set(DATA.map(c => c.prefix))];
+filtersEl.innerHTML = `<button class="active" data-prefix="all">همه</button>` +
+  prefixes.map(p => `<button data-prefix="${p}">${p}</button>`).join('');
+
+filtersEl.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => filterByPrefix(btn.dataset.prefix, btn));
+});
+
+const savedState = JSON.parse(localStorage.getItem('openCats') || '[]');
+const savedTheme = localStorage.getItem('theme') || 'light';
+if (savedTheme === 'dark') document.body.classList.add('dark');
+
+DATA.forEach(cat => {
+  const div = document.createElement('div');
+  div.className = 'category';
+  div.dataset.prefix = cat.prefix;
+  div.dataset.id = cat.n;
+  if (savedState.includes(cat.n)) div.classList.add('open');
+
+  const h2 = document.createElement('h2');
+  h2.innerHTML = `<span>${cat.n}. ${cat.title}</span><span class="count">${cat.items.length} فایل</span>`;
+  h2.onclick = () => toggleCat(div);
+
+  const ul = document.createElement('ul');
+  cat.items.forEach(([desc, kks]) => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <span class="desc">${desc}</span>
+      <span class="kks">${kks}</span>
+      <a class="open" href="${DRIVE_URL}" target="_blank">باز کردن پوشه</a>
+    `;
+    ul.appendChild(li);
+  });
+
+  div.appendChild(h2);
+  div.appendChild(ul);
+  categoriesEl.appendChild(div);
+});
+
+function toggleCat(div) {
+  div.classList.toggle('open');
+  const id = +div.dataset.id;
+  let saved = JSON.parse(localStorage.getItem('openCats') || '[]');
+  if (div.classList.contains('open')) {
+    if (!saved.includes(id)) saved.push(id);
+  } else {
+    saved = saved.filter(x => x !== id);
+  }
+  localStorage.setItem('openCats', JSON.stringify(saved));
+}
+
+function filterByPrefix(prefix, btn) {
+  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.category').forEach(cat => {
+    cat.style.display = (prefix === 'all' || cat.dataset.prefix === prefix) ? '' : 'none';
+  });
+  filterItems();
+}
+
+function filterItems() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  let visibleCount = 0;
+  document.querySelectorAll('.category').forEach(cat => {
+    let visible = false;
+    cat.querySelectorAll('li').forEach(li => {
+      const text = li.textContent.toLowerCase();
+      if (!q || text.includes(q)) {
+        li.style.display = '';
+        visible = true;
+      } else {
+        li.style.display = 'none';
+      }
+    });
+    cat.style.display = visible ? '' : 'none';
+    if (visible) visibleCount++;
+  });
+  document.getElementById('empty').style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  document.querySelector('.theme-toggle').textContent = isDark ? '☀️' : '🌙';
+}
+
+// Set initial theme icon
+document.querySelector('.theme-toggle').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+
+// Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
